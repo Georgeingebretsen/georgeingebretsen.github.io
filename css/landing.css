@@ -183,6 +183,15 @@ h2 {
   margin-bottom: 1rem;
 }
 
+.events {
+  padding-inline-start: 1.25rem;
+  font-size: 0.95rem;
+}
+
+.events li + li {
+  margin-top: 0.5rem;
+}
+
 /* ---------- Publications ---------- */
 .publications {
   list-style: none;

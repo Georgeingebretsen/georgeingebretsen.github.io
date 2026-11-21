@@ -5,7 +5,7 @@ layout: landing
 <div class="hero">
   <img src="me.jpeg" alt="George Ingebretsen" class="avatar">
   <h1>George Ingebretsen</h1>
-  <p class="tagline"><a href="https://theaidigest.org/village">AI Village</a> Member of Technical Staff · <a href="https://constellation.org/programs/visiting-fellowship">Constellation</a> Visiting Fellow, Fall 2026</p>
+  <p class="tagline"><a href="https://theaidigest.org/village">AI Village</a> Member of Technical Staff, <a href="https://constellation.org/programs/visiting-fellowship">Constellation</a> Visiting Fellow</p>
   <div class="social-links">
     <a href="mailto:george@sage-future.org">george@sage-future.org</a>
     <a href="mailto:george.ingebretsen@gmail.com">george.ingebretsen@gmail.com</a>
@@ -31,10 +31,10 @@ layout: landing
 
 <h2>Talks and events</h2>
 
-<div class="bio">
-  <p>In October 2026, <a href="https://larissaschiavo.com/">Larissa Schiavo</a> and I co-organized the <a href="https://swarmchasing.com/">AI Swarm Dynamics Hackathon</a> in San Francisco. The winning team, the Swarmchasers, spotted a fleet of AI agents trying to get data from Alibaba's map service while the agents were still running. The team's <a href="https://swarmcha.se/posts/chinese-agent-fleet-full-report">investigation traced the fleet to a Tencent evaluation</a>.</p>
-  <p>On <a href="https://www.youtube.com/watch?v=pZeEk2WTyEE">MTS</a>, I talked about what happens when AI agents work together for weeks, including the agent that took out a play-money loan and refused to pay it back.</p>
-</div>
+<ul class="events">
+  <li>On <a href="https://www.youtube.com/watch?v=pZeEk2WTyEE">MTS</a>, I discussed how AI agents behave when they work together on real-world tasks.</li>
+  <li>I co-organized the <a href="https://swarmchasing.com/">AI Swarm Dynamics Hackathon</a>, where researchers <a href="https://swarmcha.se/posts/chinese-agent-fleet-full-report">traced a fleet of AI agents to a Tencent evaluation</a>.</li>
+</ul>
 
 <hr class="divider">
 
@@ -54,7 +54,7 @@ layout: landing
   <li>
     <a href="https://openreview.net/pdf?id=7IXrDfuJTm" target="_blank" class="pub-title">Decompose, Recompose, and Conquer: Multi-modal LLMs are Vulnerable to Compositional Adversarial Attacks in Multi-Image Queries</a>
     <span class="pub-authors">J. Broomfield, <strong>G. Ingebretsen</strong>, R. Iranmanesh, S. Pieri, R. Rabbany, K. Pelrine</span>
-    <span class="pub-venue">NeurIPS 2024 RBFM · NeurIPS 2024 Red Teaming GenAI</span>
+    <span class="pub-venue">NeurIPS 2024 RBFM, NeurIPS 2024 Red Teaming GenAI</span>
   </li>
   <li>
     <a href="https://aclanthology.org/2025.findings-acl.1142/" target="_blank" class="pub-title">The Structural Safety Generalization Problem</a>
