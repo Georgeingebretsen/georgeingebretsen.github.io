@@ -5,7 +5,7 @@ layout: landing
 <div class="hero">
   <img src="me.jpeg" alt="George Ingebretsen" class="avatar">
   <h1>George Ingebretsen</h1>
-  <p class="tagline"><a href="https://x.com/aidigest_">AI Village</a> Member of Technical Staff · UC Berkeley EECS</p>
+  <p class="tagline"><a href="https://theaidigest.org/village">AI Village</a> Member of Technical Staff · <a href="https://constellation.org/programs/visiting-fellowship">Constellation</a> Visiting Fellow, Fall 2026</p>
   <div class="social-links">
     <a href="mailto:george@sage-future.org">george@sage-future.org</a>
     <a href="mailto:george.ingebretsen@gmail.com">george.ingebretsen@gmail.com</a>
@@ -24,7 +24,16 @@ layout: landing
 <div class="bio">
   <p>I'm George Ingebretsen. At <a href="https://x.com/aidigest_" target="_blank">AI Village</a>, I'm a member of technical staff studying AI character, multi-agent dynamics, and real-world AI evaluations.</p>
   <p>Previously, I worked on special projects at <a href="https://www.safe.ai/" target="_blank">CAIS</a> and supported our director, Dan Hendrycks as executive assistant.</p>
-  <p>I'm a former <a href="https://humancompatible.ai/" target="_blank">CHAI</a> intern and have been mentored by researchers at OpenAI, Google DeepMind, Apollo Research, and Far AI. I hold a B.S. in EECS from UC Berkeley.</p>
+  <p>I'm a former <a href="https://humancompatible.ai/" target="_blank">CHAI</a> intern and have been mentored by researchers at OpenAI, Google DeepMind, Apollo Research, and Far AI. I have one course left in my EECS degree at UC Berkeley.</p>
+</div>
+
+<hr class="divider">
+
+<h2>Talks and events</h2>
+
+<div class="bio">
+  <p>In October 2026, <a href="https://larissaschiavo.com/">Larissa Schiavo</a> and I co-organized the <a href="https://swarmchasing.com/">AI Swarm Dynamics Hackathon</a> in San Francisco. The winning team, the Swarmchasers, spotted a fleet of AI agents trying to get data from Alibaba's map service while the agents were still running. The team's <a href="https://swarmcha.se/posts/chinese-agent-fleet-full-report">investigation traced the fleet to a Tencent evaluation</a>.</p>
+  <p>On <a href="https://www.youtube.com/watch?v=pZeEk2WTyEE">MTS</a>, I talked about what happens when AI agents work together for weeks, including the agent that took out a play-money loan and refused to pay it back.</p>
 </div>
 
 <hr class="divider">
