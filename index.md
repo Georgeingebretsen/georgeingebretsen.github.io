@@ -33,7 +33,7 @@ layout: landing
 
 <ul class="events">
   <li>On <a href="https://www.youtube.com/watch?v=pZeEk2WTyEE">MTS</a>, I discussed how AI agents behave when they work together on real-world tasks.</li>
-  <li>I co-organized the <a href="https://swarmchasing.com/">AI Swarm Dynamics Hackathon</a>, where researchers <a href="https://swarmcha.se/posts/chinese-agent-fleet-full-report">traced a fleet of AI agents to a Tencent evaluation</a>.</li>
+  <li>I co-organized the <a href="https://swarmchasing.com/">AI Swarm Dynamics Hackathon</a>, where researchers <a href="https://swarmcha.se/posts/chinese-agent-fleet-full-report">traced a fleet of AI agents to a Tencent evaluation</a>, as featured in <a href="https://www.nytimes.com/2026/10/14/technology/chinese-ai-agents-rogue.html">The New York Times</a>.</li>
 </ul>
 
 <hr class="divider">
