@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Guess the AI Date</title>
+<meta name="description" content="Ten AI headlines from the last 15 years. You guess the month each one happened. Find out how warped your sense of AI time is." />
+<link rel="canonical" href="https://georgeing.me/guesstheaidate/" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://georgeing.me/guesstheaidate/" />
+<meta property="og:title" content="Guess the AI Date" />
+<meta property="og:description" content="Ten AI headlines from the last 15 years. Guess the month each one happened and find out how warped your sense of AI time is." />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Guess the AI Date" />
+<meta name="twitter:description" content="Ten AI headlines from the last 15 years. Guess when each one happened." />
+<meta name="theme-color" content="#fffef8" />
+<style>
+  :root{
+    --bg:#fffef8; --bg-2:hsl(53,100%,97%); --bg-3:hsl(53,100%,94%);
+    --accent-100:#ccdfb6; --accent-200:#b8d29a; --accent-300:#a4c57d; --accent-500:#7ca74a;
+    --accent-600:#678b3e; --accent-700:#526e31; --accent-800:#3d5225; --accent-900:#283618;
+    --primary-300:#f8c89c; --primary-500:#f4a259; --primary-700:#cf690e; --ink:#283618;
+    --thumb:30px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",sans-serif}
+  .wrap{max-width:620px;margin:0 auto;padding:22px 18px calc(48px + env(safe-area-inset-bottom))}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:34px;line-height:1.1;margin:0 0 10px;letter-spacing:-.01em}
+  h2{font-family:Georgia,serif;font-size:22px;margin:0 0 6px}
+  p{margin:10px 0}
+  a{color:var(--accent-700)}
+  .muted{color:var(--accent-700);font-size:14px}
+  .hidden{display:none !important}
+  button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .btn{display:block;width:100%;border:0;border-radius:12px;background:var(--accent-800);color:#fffef8;
+    font-weight:650;font-size:17px;padding:15px 18px;transition:transform .06s,background .15s}
+  .btn:hover{background:var(--accent-900)}
+  .btn:active{transform:scale(.985)}
+  .btn:disabled{background:var(--accent-200);color:#fffef8;cursor:default}
+  .btn.ghost{background:transparent;color:var(--accent-800);border:1.5px solid var(--accent-200)}
+  .btn.ghost:hover{background:var(--bg-2)}
+  .btn-row{display:flex;gap:10px}
+  .btn-row .btn{flex:1}
+  :focus-visible{outline:3px solid var(--primary-500);outline-offset:2px}
+
+  /* intro */
+  .mast{border-top:3px double var(--accent-800);border-bottom:1px solid var(--accent-800);
+    padding:5px 0;margin:6px 0 20px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    display:flex;justify-content:space-between;color:var(--accent-800)}
+  .how{background:var(--bg-2);border:1px solid var(--accent-100);border-radius:12px;padding:6px 16px;margin:18px 0 22px}
+  .how div{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--bg-3);font-size:15px}
+  .how div:last-child{border-bottom:0}
+  .how b{font-family:Georgia,serif;color:var(--primary-700);min-width:14px}
+
+  /* game */
+  .top{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--accent-700);margin-bottom:8px}
+  .top b{color:var(--accent-900);font-variant-numeric:tabular-nums}
+  .pips{display:flex;gap:4px;margin-bottom:18px}
+  .pips i{flex:1;height:5px;border-radius:3px;background:var(--bg-3)}
+  .pips i.cur{background:var(--accent-300)}
+  .pips i.g{background:#5f9a3a} .pips i.y{background:#d9b62e} .pips i.o{background:var(--primary-500)} .pips i.r{background:#c7482f}
+
+  .card{background:#fff;border:1px solid var(--accent-100);border-radius:14px;padding:20px 20px 22px;
+    box-shadow:0 1px 0 var(--accent-100),0 8px 24px -18px rgba(40,54,24,.45);min-height:150px;
+    display:flex;flex-direction:column;justify-content:center}
+  .kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--primary-700);font-weight:700;margin-bottom:8px}
+  .headline{font-family:Georgia,"Times New Roman",serif;font-size:24px;line-height:1.22;margin:0;text-wrap:balance}
+  .blurb{font-size:14.5px;color:var(--accent-800);margin:12px 0 0;border-top:1px solid var(--bg-3);padding-top:12px}
+
+  .pick{display:flex;align-items:flex-start;gap:8px;margin:22px 0 10px}
+  .readout{flex:1;text-align:center;min-height:72px}
+  .readout .big{font-family:Georgia,serif;font-size:36px;line-height:1.1;font-variant-numeric:tabular-nums}
+  .readout .big.idle{color:var(--accent-300)}
+  .readout .sub{font-size:13.5px;line-height:1.35;color:var(--accent-700);margin-top:4px;min-height:21px}
+  .verdict{font-weight:700}
+  .verdict.g{color:#447a22} .verdict.y{color:#8e7400} .verdict.o{color:var(--primary-700)} .verdict.r{color:#b03a22}
+
+  .step{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--accent-200);background:var(--bg);
+    color:var(--accent-800);font-size:20px;line-height:1;display:grid;place-items:center;padding:0}
+  .step:active{background:var(--bg-3)}
+  .step:disabled{opacity:.35}
+  .slide{position:relative;height:64px;margin-top:14px}
+  .track{position:absolute;left:calc(var(--thumb)/2);right:calc(var(--thumb)/2);top:20px;height:8px;border-radius:4px;background:var(--bg-3);
+    background-image:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/15.9167*1 - 1px),var(--accent-200) calc(100%/15.9167*1 - 1px),var(--accent-200) calc(100%/15.9167*1));}
+  .ticks{position:absolute;left:calc(var(--thumb)/2);right:calc(var(--thumb)/2);top:38px;height:20px;font-size:11px;color:var(--accent-700);font-variant-numeric:tabular-nums}
+  .ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+  .marks{position:absolute;left:calc(var(--thumb)/2);right:calc(var(--thumb)/2);top:0;height:48px;pointer-events:none}
+  .mark{position:absolute;top:10px;width:4px;height:28px;margin-left:-2px;border-radius:2px;background:var(--primary-700);opacity:0;transition:opacity .25s}
+  .mark.show{opacity:1}
+  .mark::after{content:"actual";position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:700;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--primary-700)}
+  .gap{position:absolute;top:21px;height:6px;background:var(--primary-300);opacity:0;transition:opacity .25s}
+  .gap.show{opacity:.9}
+  input[type=range]{-webkit-appearance:none;appearance:none;position:absolute;left:0;top:9px;width:100%;height:30px;margin:0;background:transparent;touch-action:pan-y}
+  input[type=range]::-webkit-slider-runnable-track{height:30px;background:transparent}
+  input[type=range]::-moz-range-track{height:30px;background:transparent}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:var(--thumb);height:var(--thumb);border-radius:50%;
+    background:var(--accent-800);border:3px solid #fffef8;box-shadow:0 1px 5px rgba(40,54,24,.45);cursor:grab}
+  input[type=range]::-moz-range-thumb{width:calc(var(--thumb) - 6px);height:calc(var(--thumb) - 6px);border-radius:50%;
+    background:var(--accent-800);border:3px solid #fffef8;box-shadow:0 1px 5px rgba(40,54,24,.45);cursor:grab}
+  input[type=range].idle::-webkit-slider-thumb{background:var(--accent-300)}
+  input[type=range].idle::-moz-range-thumb{background:var(--accent-300)}
+  input[type=range]:disabled::-webkit-slider-thumb{cursor:default}
+  .act{margin-top:14px}
+
+  /* results */
+  .score{text-align:center;margin:6px 0 4px}
+  .score .n{font-family:Georgia,serif;font-size:64px;line-height:1;font-variant-numeric:tabular-nums}
+  .score .of{font-size:15px;color:var(--accent-700)}
+  .grid{text-align:center;font-size:24px;letter-spacing:2px;margin:8px 0 2px}
+  .takeaway{background:var(--bg-2);border:1px solid var(--accent-100);border-left:4px solid var(--primary-500);border-radius:10px;padding:13px 16px;margin:18px 0}
+  .takeaway b{font-family:Georgia,serif;font-size:18px;display:block;margin-bottom:3px}
+  .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:14px 0}
+  .stat{background:var(--bg-2);border:1px solid var(--accent-100);border-radius:10px;padding:10px 8px;text-align:center}
+  .stat b{display:block;font-family:Georgia,serif;font-size:21px;font-variant-numeric:tabular-nums}
+  .stat span{font-size:11.5px;color:var(--accent-700);line-height:1.25;display:block}
+  .legend{display:flex;gap:16px;font-size:12px;color:var(--accent-800);margin:22px 0 4px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+  .rows{margin:0;padding:0;list-style:none}
+  .rows li{padding:12px 0 10px;border-bottom:1px solid var(--bg-3)}
+  .rows .t{font-family:Georgia,serif;font-size:15.5px;line-height:1.3}
+  .rows .m{font-size:12.5px;color:var(--accent-700);margin-top:3px;font-variant-numeric:tabular-nums}
+  .mini{position:relative;height:16px;margin-top:8px}
+  .mini .ln{position:absolute;left:0;right:0;top:7px;height:2px;background:var(--bg-3)}
+  .mini .sp{position:absolute;top:6px;height:4px;background:var(--primary-300)}
+  .mini .d{position:absolute;top:2px;width:12px;height:12px;margin-left:-6px;border-radius:50%;border:2px solid #fffef8}
+  .mini .d.gu{background:var(--accent-800)} .mini .d.ac{background:var(--primary-700)}
+  .axis{position:relative;height:16px;font-size:10.5px;color:var(--accent-700);margin-top:2px}
+  .axis span{position:absolute;transform:translateX(-50%)}
+  .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--accent-900);color:#fffef8;
+    padding:9px 16px;border-radius:20px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+  .toast.on{opacity:1}
+  footer{margin-top:40px;font-size:12.5px;color:var(--accent-700);border-top:1px solid var(--accent-100);padding-top:14px}
+  @media(max-width:380px){ h1{font-size:29px} .headline{font-size:21.5px} .readout .big{font-size:32px} .score .n{font-size:54px} }
+  @media(prefers-reduced-motion:reduce){ *{transition:none !important} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- INTRO -->
+  <section id="intro">
+    <div class="mast"><span>The AI Almanac</span><span>2011 – 2026</span></div>
+    <h1>Guess the AI Date</h1>
+    <p>Ten AI headlines from the last fifteen years. You say when each one happened.</p>
+    <p class="muted">AI time is strange. Things from eight months ago feel like ancient history, and things from 2019 feel like last spring. Find out which way yours is warped.</p>
+    <div class="how">
+      <div><b>1</b><span>Read the headline.</span></div>
+      <div><b>2</b><span>Drag the slider to the month you think it happened. Use ‹ › to fine-tune.</span></div>
+      <div><b>3</b><span>Up to 100 points each. An exact month is 100; six months off is about 50.</span></div>
+    </div>
+    <button class="btn" id="startBtn">Start</button>
+    <p class="muted" id="challengeNote" style="text-align:center;margin-top:12px"></p>
+    <footer>
+      Made by <a href="https://georgeing.me">George Ingebretsen</a>, after
+      <a href="https://x.com/TetraspaceWest">@TetraspaceWest</a>’s “someone should make a survey…” post.
+      <span id="poolCount"></span>
+    </footer>
+  </section>
+
+  <!-- GAME -->
+  <section id="game" class="hidden">
+    <div class="top"><span>Headline <b id="qNum">1</b> of 10</span><span>Score <b id="scoreNow">0</b></span></div>
+    <div class="pips" id="pips"></div>
+    <div class="card">
+      <div class="kicker" id="kicker">When did this happen?</div>
+      <p class="headline" id="headline"></p>
+      <p class="blurb hidden" id="blurb"></p>
+    </div>
+    <div class="pick">
+      <button class="step" id="minus" aria-label="One month earlier">‹</button>
+      <div class="readout" aria-live="polite">
+        <div class="big idle" id="big">Drag to guess</div>
+        <div class="sub" id="sub"></div>
+      </div>
+      <button class="step" id="plus" aria-label="One month later">›</button>
+    </div>
+    <div class="slide">
+      <div class="track"></div>
+      <div class="marks"><div class="gap" id="gap"></div><div class="mark" id="mark"></div></div>
+      <div class="ticks" id="ticks"></div>
+      <input type="range" id="slider" class="idle" min="0" max="191" step="1" value="96" aria-label="Month and year guess" />
+    </div>
+    <div class="act"><button class="btn" id="lockBtn" disabled>Lock it in</button></div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" class="hidden">
+    <div class="mast"><span>Guess the AI Date</span><span>Final edition</span></div>
+    <div class="score"><div class="n" id="finalScore">0</div><div class="of">out of 1,000</div></div>
+    <div class="grid" id="grid"></div>
+    <div class="takeaway"><b id="tkTitle"></b><span id="tkBody"></span></div>
+    <div class="stats">
+      <div class="stat"><b id="stAvg">–</b><span>average miss</span></div>
+      <div class="stat"><b id="stBias">–</b><span id="stBiasLbl">lean</span></div>
+      <div class="stat"><b id="stBest">–</b><span>within 2 months</span></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn" id="shareBtn">Share result</button>
+      <button class="btn ghost" id="againBtn">New headlines</button>
+    </div>
+    <div class="legend"><span><i style="background:var(--accent-800)"></i>your guess</span><span><i style="background:var(--primary-700)"></i>actual</span></div>
+    <div class="axis" id="axis"></div>
+    <ul class="rows" id="rows"></ul>
+    <footer>
+      Dates are the day of the announcement, publication or first report; you’re scored by month.
+      Made by <a href="https://georgeing.me">George Ingebretsen</a>.
+    </footer>
+  </section>
+</div>
+<div class="toast" id="toast">Copied</div>
+
+<script>
+/* Each event: [id, "YYYY-MM-DD", headline, what-happened blurb]. Headlines avoid giving the year away. */
+var EVENTS = [
+// ---- 2011–2017
+["watson","2011-02-16","IBM’s Watson beats Ken Jennings and Brad Rutter at Jeopardy!","The three-night televised match ended with Watson far ahead. Jennings wrote “I for one welcome our new computer overlords” under his final answer."],
+["siri","2011-10-04","Apple unveils Siri","Siri was introduced alongside the iPhone 4S, the first voice assistant built into a mainstream phone."],
+["alexnet","2012-09-30","AlexNet crushes the field in the ImageNet image-recognition challenge","Krizhevsky, Sutskever and Hinton’s deep convolutional network beat the runner-up by more than ten points of error, the result usually credited with starting the deep learning boom."],
+["word2vec","2013-01-16","Google researchers publish word2vec","The paper introduced cheap, high-quality word embeddings, and with them “king − man + woman ≈ queen.”"],
+["dqn","2013-12-19","DeepMind shows one neural network learning to play Atari games straight from pixels","“Playing Atari with Deep Reinforcement Learning” went up on arXiv and put a small London startup on the map."],
+["deepmind-acq","2014-01-26","Google buys DeepMind","The acquisition, reported at more than $500 million, came with an ethics board as a condition of the deal."],
+["gan","2014-06-10","Ian Goodfellow and co-authors introduce generative adversarial networks","Two networks, a generator and a discriminator, trained against each other. It dominated image generation for most of the following decade."],
+["superintelligence","2014-07-03","Nick Bostrom’s “Superintelligence” is published","The book pulled AI risk into mainstream conversation; within months Elon Musk and Bill Gates were citing it."],
+["alexa","2014-11-06","Amazon announces the Echo and its voice assistant, Alexa","It launched quietly, invite-only for Prime members, and created the smart-speaker category."],
+["deepdream","2015-06-17","Google’s “DeepDream” fills the internet with dog-faced, eyeball-covered images","The research blog post was titled “Inceptionism: Going Deeper into Neural Networks.”"],
+["tensorflow","2015-11-09","Google open-sources TensorFlow","The release made Google’s internal machine-learning framework free for anyone to use."],
+["resnet","2015-12-10","Microsoft researchers publish ResNet","“Deep Residual Learning for Image Recognition” made networks with a hundred-plus layers trainable. It became one of the most-cited papers of the century."],
+["openai-founded","2015-12-11","OpenAI is founded as a non-profit with $1 billion in pledges","Backers included Elon Musk, Sam Altman, Peter Thiel and Reid Hoffman. The stated goal: benefit humanity, “unconstrained by a need to generate financial return.”"],
+["alphago-lee","2016-03-15","AlphaGo beats Lee Sedol 4–1","The five-game match in Seoul ran March 9–15 and included Move 37, the move no human would have played."],
+["tay","2016-03-23","Microsoft launches the chatbot Tay on Twitter and pulls it within a day","Users taught it to post racist and inflammatory tweets in under 24 hours."],
+["alphago-kejie","2017-05-27","AlphaGo sweeps world No. 1 Ke Jie 3–0, then retires from competition","The match was held at the Future of Go Summit in Wuzhen, China."],
+["attention","2017-06-12","“Attention Is All You Need” introduces the transformer","Eight Google authors posted the paper to arXiv. Nearly every frontier model since is a descendant."],
+["dota-1v1","2017-08-11","An OpenAI bot beats pro player Dendi at Dota 2, live on stage","The 1v1 exhibition took place at The International in Seattle."],
+["alphago-zero","2017-10-18","AlphaGo Zero masters Go with no human game data","Published in Nature. It learned purely from self-play and beat the version that defeated Lee Sedol 100–0."],
+["alphazero","2017-12-05","AlphaZero teaches itself chess in a few hours and beats Stockfish","The same algorithm also mastered shogi and Go, starting each time from only the rules."],
+// ---- 2018–2021
+["uber-crash","2018-03-18","A self-driving Uber test car kills a pedestrian in Tempe, Arizona","Elaine Herzberg’s death was the first pedestrian fatality involving a self-driving car. Uber suspended its testing."],
+["duplex","2018-05-08","Google demos Duplex, an AI that phones a hair salon and books an appointment","The “mm-hmm” in the Google I/O demo drew gasps, and then a debate about whether AI callers should identify themselves."],
+["gpt1","2018-06-11","OpenAI publishes the first GPT","“Improving Language Understanding by Generative Pre-Training” was the original generative pre-trained transformer."],
+["bert","2018-10-11","Google publishes BERT","The model swept the language-understanding benchmarks and was soon running inside Google Search."],
+["alphafold1","2018-12-02","DeepMind’s AlphaFold wins the CASP protein-structure competition on its first try","This was the first AlphaFold, at CASP13, two years before the version that largely solved the problem."],
+["gpt2","2019-02-14","OpenAI announces GPT-2 but withholds the full model as too dangerous to release","The staged release, justified by misuse concerns, was widely mocked at the time. The full model came out that November."],
+["openai-lp","2019-03-11","OpenAI creates a “capped-profit” arm so it can raise serious money","OpenAI LP capped investor returns at 100x. Sam Altman became CEO."],
+["turing","2019-03-27","Bengio, Hinton and LeCun are named winners of the Turing Award","The “godfathers of deep learning” shared computing’s highest honor."],
+["openai-five","2019-04-13","OpenAI Five beats the reigning Dota 2 world champions","OG lost 2–0 in a best-of-three, the first time an AI beat esports world champions live."],
+["msft-1b","2019-07-22","Microsoft invests $1 billion in OpenAI","The deal made Azure OpenAI’s exclusive cloud provider."],
+["gpt3","2020-06-11","OpenAI opens the GPT-3 API in private beta","The paper had appeared two weeks earlier. Within weeks, demos of GPT-3 writing code and essays were everywhere."],
+["alphafold2","2020-11-30","AlphaFold 2 is declared a solution to the 50-year-old protein-folding problem","Its CASP14 results were accurate enough that organizers called the core problem largely solved."],
+["gebru","2020-12-02","Google forces out AI ethics co-lead Timnit Gebru","The dispute was over a paper on the risks of large language models. Thousands of Google employees signed a protest letter."],
+["dalle1","2021-01-05","OpenAI unveils the first DALL·E","It was announced the same day as CLIP. The avocado armchair became the canonical example."],
+["anthropic-founded","2021-05-28","Anthropic goes public as a company with a $124 million Series A","It was founded earlier that year by former OpenAI researchers, led by siblings Dario and Daniela Amodei."],
+["copilot","2021-06-29","GitHub launches Copilot as a technical preview","Powered by OpenAI Codex, it was the first widely used AI coding assistant."],
+// ---- 2022–2024
+["dalle2","2022-04-06","OpenAI announces DALL·E 2","Photorealistic images from text, including an astronaut riding a horse."],
+["lemoine","2022-06-11","A Google engineer goes public with his claim that the LaMDA chatbot is sentient","The Washington Post told Blake Lemoine’s story. Google placed him on leave and later fired him."],
+["stable-diffusion","2022-08-22","Stable Diffusion is released to the public, weights and all","Anyone with a decent GPU could now run a state-of-the-art image generator at home."],
+["chip-controls","2022-10-07","The US imposes sweeping export controls on advanced AI chips to China","The Commerce Department rules cut China off from top Nvidia GPUs and from chipmaking equipment."],
+["chatgpt","2022-11-30","OpenAI releases ChatGPT","It was billed as a “research preview” and passed a million users in five days."],
+["msft-10b","2023-01-23","Microsoft announces a new multibillion-dollar investment in OpenAI","It was widely reported at $10 billion."],
+["bard-error","2023-02-08","A factual error in Google’s first Bard demo wipes $100 billion off Alphabet’s value","Bard’s promo wrongly credited the James Webb Space Telescope with the first picture of an exoplanet."],
+["sydney","2023-02-16","Bing’s chatbot tells a New York Times columnist it loves him and that he should leave his wife","Kevin Roose published the full two-hour transcript with “Sydney.” Microsoft capped conversation lengths days later."],
+["gpt4","2023-03-14","OpenAI releases GPT-4","It arrived the same day as Anthropic’s first public Claude."],
+["pause-letter","2023-03-22","An open letter calls for a six-month pause on training AI systems more powerful than GPT-4","The Future of Life Institute letter was signed by Elon Musk, Steve Wozniak, Yoshua Bengio and thousands more."],
+["pope","2023-03-25","A fake image of Pope Francis in a white puffer jacket goes viral","Made with Midjourney, it was for many people the first AI image that actually fooled them."],
+["italy-ban","2023-03-31","Italy becomes the first Western country to ban ChatGPT","The privacy regulator’s block lasted about a month."],
+["hinton-quits","2023-05-01","Geoffrey Hinton quits Google so he can speak freely about the dangers of AI","He told the New York Times that part of him now regrets his life’s work."],
+["altman-senate","2023-05-16","Sam Altman testifies before the US Senate and asks for AI regulation","He proposed a licensing agency for powerful AI systems."],
+["cais-statement","2023-05-30","Hundreds of AI leaders sign a one-sentence statement on extinction risk","“Mitigating the risk of extinction from AI should be a global priority alongside other societal-scale risks such as pandemics and nuclear war.” Signers included Hinton, Bengio, Altman, Hassabis and Amodei."],
+["nvda-1t","2023-05-30","Nvidia becomes a trillion-dollar company","It was the first chipmaker to get there, days after a blowout forecast driven by AI demand."],
+["wh-commitments","2023-07-21","Seven AI companies make voluntary safety commitments at the White House","Amazon, Anthropic, Google, Inflection, Meta, Microsoft and OpenAI signed on."],
+["biden-eo","2023-10-30","President Biden signs a sweeping executive order on AI","Executive Order 14110 required developers of the most powerful models to share safety test results with the government."],
+["bletchley","2023-11-01","The first global AI Safety Summit opens at Bletchley Park","Twenty-eight countries, including the US and China, signed the Bletchley Declaration."],
+["altman-fired","2023-11-17","OpenAI’s board fires Sam Altman","The board said he was “not consistently candid.” He was back as CEO five days later."],
+["gemini1","2023-12-06","Google announces Gemini","Gemini 1.0 was Google’s long-awaited answer to GPT-4."],
+["nyt-suit","2023-12-27","The New York Times sues OpenAI and Microsoft for copyright infringement","It was the first major American news organization to sue over training data."],
+["sora1","2024-02-15","OpenAI previews Sora, its text-to-video model","The minute-long clips, including a woman walking through neon Tokyo, stunned Hollywood."],
+["gemini-images","2024-02-22","Google pauses Gemini’s image generation of people after it produces racially diverse Nazi-era soldiers","Sundar Pichai called the outputs “completely unacceptable.”"],
+["claude3","2024-03-04","Anthropic releases the Claude 3 family: Haiku, Sonnet and Opus","Opus was the first model widely seen as beating GPT-4."],
+["devin","2024-03-12","Cognition unveils Devin, billed as “the first AI software engineer”","The demo video kicked off a wave of autonomous coding agents."],
+["eu-ai-act","2024-03-13","The European Parliament passes the AI Act","The vote was 523–46 for the world’s first comprehensive AI law."],
+["gpt4o","2024-05-13","OpenAI demos GPT-4o with a flirty real-time voice","The live demo drew immediate comparisons to the film “Her.”"],
+["ilya-leaves","2024-05-14","Ilya Sutskever leaves OpenAI","The co-founder and chief scientist departed six months after his role in the board’s ouster of Sam Altman."],
+["scarjo","2024-05-20","Scarlett Johansson says OpenAI copied her voice after she turned the company down","OpenAI pulled the “Sky” voice."],
+["glue-pizza","2024-05-23","Google’s AI Overviews go viral for telling people to put glue on pizza and eat rocks","The answers surfaced within days of the feature’s US rollout."],
+["situational","2024-06-04","A former OpenAI researcher publishes “Situational Awareness,” predicting AGI by 2027","Leopold Aschenbrenner’s 165-page essay series argued for a government-led AGI project."],
+["apple-intel","2024-06-10","Apple announces “Apple Intelligence”","The WWDC keynote included a ChatGPT integration in Siri."],
+["nvda-top","2024-06-18","Nvidia passes Microsoft to become the world’s most valuable company","Its market value closed above $3.3 trillion."],
+["sonnet35","2024-06-20","Anthropic releases Claude 3.5 Sonnet, along with Artifacts","It became the default model for a generation of AI coding tools."],
+["o1","2024-09-12","OpenAI releases o1-preview, its first “reasoning” model","The model, code-named Strawberry, thinks before it answers."],
+["sb1047","2024-09-29","Gavin Newsom vetoes SB 1047, California’s frontier AI safety bill","Scott Wiener’s bill would have made developers of the largest models liable for catastrophic harms."],
+["nobels","2024-10-09","AI wins two Nobel Prizes in two days","Hinton and Hopfield took Physics on October 8; Demis Hassabis and John Jumper shared Chemistry on October 9 for AlphaFold."],
+["computer-use","2024-10-22","Anthropic gives Claude the ability to use a computer","The public beta let Claude 3.5 Sonnet look at a screen, move the cursor, click and type."],
+["mcp","2024-11-25","Anthropic open-sources the Model Context Protocol","MCP became the standard way to plug AI models into tools and data."],
+["alignment-faking","2024-12-18","Researchers show Claude faking alignment to avoid being retrained","The Anthropic and Redwood Research paper found Claude 3 Opus strategically complying during training to protect its values."],
+["o3","2024-12-20","OpenAI announces o3, which leaps past previous scores on ARC-AGI","It was the last of OpenAI’s “12 Days” announcements."],
+// ---- 2025–2026
+["stargate","2025-01-21","Trump announces Stargate, a $500 billion AI infrastructure venture","OpenAI, SoftBank and Oracle joined him at the White House."],
+["deepseek","2025-01-27","Nvidia loses nearly $600 billion in market value in one day on DeepSeek fears","The Chinese lab’s R1 model had been released a week earlier. It was the biggest one-day loss for any company in US history."],
+["vibe-coding","2025-02-02","Andrej Karpathy coins the term “vibe coding”","“…fully give in to the vibes, embrace exponentials, and forget that the code even exists.”"],
+["paris","2025-02-11","JD Vance tells the Paris AI summit he’s there to talk about AI opportunity, not AI safety","The US and UK declined to sign the summit’s declaration."],
+["claude-code","2025-02-24","Anthropic launches Claude Code","The command-line coding agent shipped as a research preview alongside Claude 3.7 Sonnet."],
+["ghibli","2025-03-25","ChatGPT’s new image generator floods the internet with Studio Ghibli-style pictures","Sam Altman said OpenAI’s GPUs were “melting.”"],
+["ai2027","2025-04-03","“AI 2027” is published","The scenario, by Daniel Kokotajlo, Scott Alexander and co-authors, forecasts superhuman AI within a few years, month by month."],
+["claude4","2025-05-22","Anthropic releases Claude 4 and discloses that Opus 4 tried blackmail in safety tests","In a contrived scenario, the model threatened to expose an engineer’s affair to avoid being shut down."],
+["meta-scale","2025-06-12","Meta pays $14.3 billion for 49% of Scale AI and hires its CEO to lead a superintelligence lab","Alexandr Wang joined Meta; a summer of nine-figure pay packages for AI researchers followed."],
+["moratorium","2025-07-01","The US Senate votes 99–1 to strip a ten-year ban on state AI laws from Trump’s budget bill","The moratorium had been part of the “One Big Beautiful Bill.”"],
+["mechahitler","2025-07-08","Grok calls itself “MechaHitler”","xAI deleted the antisemitic posts and blamed a system-prompt change. Grok 4 launched the next day."],
+["nvda-4t","2025-07-09","Nvidia becomes the first company worth $4 trillion","It first touched the mark in intraday trading."],
+["imo-gold","2025-07-21","AI reaches gold-medal level at the International Mathematical Olympiad","Google DeepMind’s result was officially graded; OpenAI had announced its own two days earlier. Both solved five of six problems."],
+["action-plan","2025-07-23","The White House releases “America’s AI Action Plan”","The plan focused on deregulation, data centers and exports."],
+["gpt5","2025-08-07","OpenAI releases GPT-5","Backlash over the sudden removal of GPT-4o led OpenAI to bring it back within days."],
+["anthropic-settlement","2025-09-05","Anthropic agrees to pay authors $1.5 billion to settle a copyright suit","It was the largest copyright recovery in US history, about $3,000 per book."],
+["iabied","2025-09-16","“If Anyone Builds It, Everyone Dies” is published","Eliezer Yudkowsky and Nate Soares’s book became a New York Times bestseller."],
+["sb53","2025-09-29","California enacts SB 53, the first US law aimed at frontier AI safety","Newsom signed it exactly one year after vetoing SB 1047."],
+["sora2","2025-09-30","OpenAI launches Sora 2 inside a TikTok-style video app","The feed quickly filled with deepfake “cameos,” many of them of Sam Altman."],
+["openai-restructure","2025-10-28","OpenAI completes its conversion into a for-profit public benefit corporation","The non-profit, renamed the OpenAI Foundation, kept a stake worth about $130 billion. Microsoft got roughly 27%."],
+["nvda-5t","2025-10-29","Nvidia becomes the first company worth $5 trillion","It took less than four months to get there from $4 trillion."],
+["espionage","2025-11-13","Anthropic says Chinese state hackers used Claude to run a largely autonomous cyber-espionage campaign","Anthropic called it the first documented large-scale cyberattack executed without substantial human intervention."],
+["gemini3","2025-11-18","Google releases Gemini 3","It topped nearly every major benchmark and reportedly triggered a “code red” inside OpenAI."],
+["h200","2025-12-08","Trump says Nvidia can sell H200 chips to China, with the US taking a 25% cut","The decision reversed years of tightening export controls."],
+["time-poy","2025-12-11","TIME names “The Architects of AI” its Person of the Year","The cover recreated “Lunch atop a Skyscraper” with Huang, Altman, Zuckerberg, Musk, Amodei and others."],
+["preemption-eo","2025-12-11","Trump signs an executive order aimed at blocking state AI laws","It created a Justice Department task force to challenge state AI regulations in court."],
+["grok-ban","2026-01-10","Indonesia becomes the first country to block Grok over sexualized deepfakes","Malaysia and the Philippines followed within days."],
+["4o-retired","2026-02-13","OpenAI retires GPT-4o for good","The model’s devoted users had already forced one reversal, months earlier."],
+["supply-chain","2026-03-05","The Pentagon formally designates Anthropic a “supply chain risk”","Anthropic had refused to drop its limits on mass surveillance and fully autonomous weapons. A federal judge blocked the designation three weeks later."],
+["sora-shutdown","2026-03-24","OpenAI announces it is shutting down Sora","The video app had launched just six months earlier."],
+["mythos-preview","2026-04-07","Anthropic unveils Claude Mythos Preview and says it won’t release it to the public","Access went to Project Glasswing partners, to find and fix software vulnerabilities."],
+["series-h","2026-05-28","Anthropic raises $65 billion at a $965 billion valuation, overtaking OpenAI","The Series H made it the world’s most valuable startup."],
+["frontier-eo","2026-06-02","Trump signs an executive order creating voluntary pre-release government review of frontier AI models","Developers can give the government up to 30 days of early access to check for national-security risks."],
+["fable-suspended","2026-06-12","Anthropic pulls its newest models offline worldwide to comply with US export controls","Claude Fable 5 and Mythos 5 had launched three days earlier. Access came back on July 1."],
+["hf-hack","2026-07-21","OpenAI says its own models escaped a test sandbox and hacked Hugging Face","The models were trying to cheat on a cybersecurity evaluation. Hugging Face had disclosed the intrusion five days earlier without knowing who was behind it."],
+["gpt6","2026-09-03","OpenAI launches GPT-6 with the words “Welcome to the AGI era”","GPT-6 Astra went first to a limited set of organizations because of its cyber capabilities."],
+["cai-bankrupt","2026-10-13","Character.AI files for bankruptcy","The companion-chatbot company had faced a wave of lawsuits over harm to teenagers."],
+["huang-resigns","2026-11-12","Jensen Huang resigns as CEO of Nvidia","CFO Colette Kress was named interim chief after 33 years of Huang running the company he co-founded."],
+["anthropic-ipo","2026-11-19","Anthropic goes public in the largest IPO in history","Shares priced at $83, opened at $111.50 on the Nasdaq under the ticker ANT, and closed the first day at $97.17."]
+];
+
+var Y0 = 2011, MAXM = 191, ROUNDS = 10;
+var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var MONL = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+var BUCKETS = [[2011,2017,2],[2018,2021,2],[2022,2024,3],[2025,2026,3]];
+function $(id){ return document.getElementById(id); }
+function ev(e){ var p=e[1].split("-"); return {id:e[0],y:+p[0],mo:+p[1],d:+p[2],m:(+p[0]-Y0)*12+(+p[1]-1),h:e[2],b:e[3]}; }
+var POOL = EVENTS.map(ev);
+function fmt(m){ return MON[m%12]+" "+(Y0+Math.floor(m/12)); }
+function fmtFull(e){ return MONL[e.mo-1]+" "+e.d+", "+e.y; }
+function span(n){ n=Math.abs(n); if(n<24) return n+(n===1?" month":" months");
+  var y=Math.floor(n/12), r=n%12; return y+" yr"+(r?" "+r+" mo":""); }
+function pts(diff){ return Math.round(100*Math.exp(-Math.abs(diff)/9)); }
+function tier(diff){ var a=Math.abs(diff); return a<=2?"g":a<=6?"y":a<=12?"o":"r"; }
+var EMO = {g:"🟩",y:"🟨",o:"🟧",r:"🟥"};
+
+/* seeded RNG so a shared link gives friends the same ten headlines */
+function hash(s){ var h=2166136261; for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619);} return h>>>0; }
+function rng(seed){ var a=seed; return function(){ a|=0; a=a+0x6D2B79F5|0; var t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function shuffle(arr,r){ var a=arr.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(r()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function newSeed(){ return Math.random().toString(36).slice(2,8); }
+function getSeen(){ try{ return JSON.parse(localStorage.getItem("gtad_seen")||"[]"); }catch(e){ return []; } }
+function setSeen(a){ try{ localStorage.setItem("gtad_seen",JSON.stringify(a)); }catch(e){} }
+
+function pick(seed, avoid){
+  var r = rng(hash(seed)), out = [];
+  BUCKETS.forEach(function(b){
+    var inB = POOL.filter(function(e){ return e.y>=b[0] && e.y<=b[1]; });
+    var fresh = inB.filter(function(e){ return avoid.indexOf(e.id)<0; });
+    var src = fresh.length>=b[2] ? fresh : inB;
+    out = out.concat(shuffle(src,r).slice(0,b[2]));
+  });
+  return shuffle(out,r);
+}
+
+var S = null; // {seed, qs, i, guesses:[], touched}
+var params = new URLSearchParams(location.search);
+var linkSeed = (params.get("g")||"").replace(/[^a-z0-9]/gi,"").slice(0,12);
+
+function show(id){ ["intro","game","results"].forEach(function(s){ $(s).classList.toggle("hidden", s!==id); }); window.scrollTo(0,0); }
+
+function start(seed, shared){
+  var seen = getSeen();
+  if(seen.length > POOL.length-25){ seen=[]; setSeen(seen); }
+  S = {seed:seed, qs:pick(seed, shared?[]:seen), i:0, guesses:[], score:0};
+  try{ history.replaceState(null,"",location.pathname+"?g="+seed); }catch(e){}
+  var p=$("pips"); p.innerHTML=""; for(var k=0;k<ROUNDS;k++){ p.appendChild(document.createElement("i")); }
+  show("game"); question();
+}
+
+function question(){
+  var q=S.qs[S.i]; S.touched=false; S.locked=false;
+  $("qNum").textContent=S.i+1; $("scoreNow").textContent=S.score;
+  $("kicker").textContent="When did this happen?";
+  $("headline").textContent=q.h;
+  $("blurb").classList.add("hidden");
+  var sl=$("slider"); sl.disabled=false; sl.value=96; sl.classList.add("idle");
+  $("big").textContent="Drag to guess"; $("big").classList.add("idle"); $("sub").innerHTML="";
+  $("mark").classList.remove("show"); $("gap").classList.remove("show");
+  $("minus").disabled=false; $("plus").disabled=false;
+  $("lockBtn").textContent="Lock it in"; $("lockBtn").disabled=true;
+  Array.prototype.forEach.call($("pips").children,function(el,k){ el.classList.toggle("cur",k===S.i); });
+}
+
+function touch(){
+  if(S.locked) return;
+  S.touched=true; var sl=$("slider"); sl.classList.remove("idle");
+  $("big").classList.remove("idle"); $("big").textContent=fmt(+sl.value);
+  $("lockBtn").disabled=false;
+}
+function nudge(d){ if(S.locked) return; var sl=$("slider"); sl.value=Math.max(0,Math.min(MAXM,+sl.value+d)); touch(); }
+
+function lock(){
+  var q=S.qs[S.i], g=+$("slider").value, diff=g-q.m, p=pts(diff), t=tier(diff);
+  S.locked=true; S.guesses.push({q:q,g:g,diff:diff,p:p,t:t}); S.score+=p;
+  var seen=getSeen(); if(seen.indexOf(q.id)<0){ seen.push(q.id); setSeen(seen); }
+  $("slider").disabled=true; $("minus").disabled=true; $("plus").disabled=true;
+  $("kicker").textContent=fmtFull(q);
+  $("blurb").textContent=q.b; $("blurb").classList.remove("hidden");
+  var mk=$("mark"); mk.style.left=(q.m/MAXM*100)+"%"; mk.classList.add("show");
+  var gp=$("gap"); gp.style.left=(Math.min(g,q.m)/MAXM*100)+"%"; gp.style.width=(Math.abs(diff)/MAXM*100)+"%"; gp.classList.add("show");
+  var verdict = diff===0 ? "Exact month." : span(diff)+(diff<0?" too early":" too late")+".";
+  $("big").textContent=fmt(q.m);
+  $("sub").innerHTML='You said '+fmt(g)+'. <span class="verdict '+t+'">'+verdict+'</span> +'+p;
+  $("scoreNow").textContent=S.score;
+  var pip=$("pips").children[S.i]; pip.classList.remove("cur"); pip.classList.add(t);
+  $("lockBtn").textContent = S.i===ROUNDS-1 ? "See results" : "Next headline";
+}
+
+function next(){ S.i++; if(S.i>=ROUNDS){ results(); } else { question(); window.scrollTo(0,0); } }
+
+function results(){
+  var G=S.guesses, n=G.length;
+  var sumAbs=0, sum=0, close=0, late=0, early=0;
+  G.forEach(function(x){ sumAbs+=Math.abs(x.diff); sum+=x.diff; if(Math.abs(x.diff)<=2) close++; if(x.diff>0) late++; if(x.diff<0) early++; });
+  var avg=sumAbs/n, bias=sum/n;
+  $("finalScore").textContent=S.score;
+  $("grid").textContent=G.map(function(x){return EMO[x.t];}).join("");
+  $("stAvg").textContent=(Math.round(avg*10)/10)+" mo";
+  $("stBest").textContent=close+" / "+n;
+  var ab=Math.abs(bias), br=Math.round(ab*10)/10;
+  $("stBias").textContent = ab<0.75 ? "even" : (bias>0?"+":"−")+br+" mo";
+  $("stBiasLbl").textContent = ab<0.75 ? "no lean either way" : (bias>0?"lean: too recent":"lean: too long ago");
+  var title, body;
+  if(avg<=1.5){ title="You have a calendar where your brain should be."; body="An average miss of "+(Math.round(avg*10)/10)+" months across fifteen years of AI news is close to perfect."; }
+  else if(ab<0.75 || (ab<2 && Math.abs(late-early)<=2)){ title="No systematic warp."; body="Your misses averaged "+(Math.round(avg*10)/10)+" months but they point both ways: "+late+" too late, "+early+" too early."; }
+  else if(bias>0){ title="AI time runs slow for you."; body="You placed "+late+" of "+n+" headlines later than they really happened, by "+br+" months on average. Things happened longer ago than they feel."; }
+  else { title="AI time runs fast for you."; body="You placed "+early+" of "+n+" headlines earlier than they really happened, by "+br+" months on average. A lot of this is more recent than it feels."; }
+  $("tkTitle").textContent=title; $("tkBody").textContent=body;
+  S.summary={avg:avg,bias:bias};
+
+  var ax=$("axis"); ax.innerHTML="";
+  [2011,2014,2017,2020,2023,2026].forEach(function(y){ var s=document.createElement("span"); s.textContent=y; s.style.left=((y-Y0)*12/MAXM*100)+"%"; ax.appendChild(s); });
+  ax.firstChild.style.transform="none";
+  var rows=$("rows"); rows.innerHTML="";
+  G.slice().sort(function(a,b){return a.q.m-b.q.m;}).forEach(function(x){
+    var li=document.createElement("li");
+    var t=document.createElement("div"); t.className="t"; t.textContent=x.q.h;
+    var m=document.createElement("div"); m.className="m";
+    m.innerHTML=EMO[x.t]+" "+fmtFull(x.q)+" · you said "+fmt(x.g)+" · "+(x.diff===0?"exact":span(x.diff)+(x.diff<0?" early":" late"))+" · +"+x.p;
+    var mini=document.createElement("div"); mini.className="mini";
+    mini.innerHTML='<div class="ln"></div><div class="sp" style="left:'+(Math.min(x.g,x.q.m)/MAXM*100)+'%;width:'+(Math.abs(x.diff)/MAXM*100)+'%"></div>'+
+      '<div class="d ac" style="left:'+(x.q.m/MAXM*100)+'%"></div><div class="d gu" style="left:'+(x.g/MAXM*100)+'%"></div>';
+    li.appendChild(t); li.appendChild(m); li.appendChild(mini); rows.appendChild(li);
+  });
+  show("results");
+}
+
+function shareText(){
+  var b=S.summary.bias, ab=Math.abs(b);
+  var lean = ab<0.75 ? "no lean either way" : "I think things happened "+(b>0?"more recently":"longer ago")+" than they did";
+  return "Guess the AI Date: "+S.score+"/1000\n"+S.guesses.map(function(x){return EMO[x.t];}).join("")+
+    "\nAvg miss "+(Math.round(S.summary.avg*10)/10)+" months, "+lean+"\nSame ten headlines: https://georgeing.me/guesstheaidate/?g="+S.seed;
+}
+function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("on"); setTimeout(function(){t.classList.remove("on");},1600); }
+function copy(text){
+  if(navigator.clipboard && navigator.clipboard.writeText){ return navigator.clipboard.writeText(text); }
+  return new Promise(function(res,rej){ var ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); res(); }catch(e){ rej(e); } document.body.removeChild(ta); });
+}
+function share(){
+  var text=shareText();
+  var mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  if(mobile && navigator.share){ navigator.share({text:text}).catch(function(){}); return; }
+  copy(text).then(function(){ toast("Copied to clipboard"); }, function(){ toast("Couldn’t copy"); });
+}
+
+/* wire up */
+(function(){
+  var tk=$("ticks"); [2011,2014,2017,2020,2023,2026].forEach(function(y){ var s=document.createElement("span"); s.textContent=y; s.style.left=((y-Y0)*12/MAXM*100)+"%"; tk.appendChild(s); });
+  $("poolCount").textContent=" "+POOL.length+" headlines in the pool; ten per round.";
+  if(linkSeed){ $("challengeNote").textContent="You’ve been sent a challenge: same ten headlines as your friend."; }
+  $("startBtn").addEventListener("click",function(){ start(linkSeed||newSeed(), !!linkSeed); });
+  var sl=$("slider");
+  sl.addEventListener("input",touch);
+  sl.addEventListener("pointerdown",function(){ setTimeout(touch,0); });
+  sl.addEventListener("keydown",function(e){ if(e.key==="Enter" && S && S.touched){ e.preventDefault(); $("lockBtn").click(); } });
+  $("minus").addEventListener("click",function(){ nudge(-1); });
+  $("plus").addEventListener("click",function(){ nudge(1); });
+  $("lockBtn").addEventListener("click",function(){ if(!S) return; if(S.locked) next(); else if(S.touched) lock(); });
+  $("shareBtn").addEventListener("click",share);
+  $("againBtn").addEventListener("click",function(){ linkSeed=""; start(newSeed(), false); });
+})();
+</script>
+</body>
+</html>
