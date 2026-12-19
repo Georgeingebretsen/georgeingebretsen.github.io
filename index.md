@@ -5,7 +5,7 @@ layout: landing
 <div class="hero">
   <img src="me.jpeg" alt="George Ingebretsen" class="avatar">
   <h1>George Ingebretsen</h1>
-  <p class="tagline"><a href="https://x.com/aidigest_">AI Village</a> Member of Technical Staff, <a href="https://constellation.org/programs/visiting-fellowship">Constellation</a> Visiting Fellow</p>
+  <p class="tagline"><a href="https://x.com/aidigest_">AI Village</a> Member of Technical Staff</p>
   <div class="social-links">
     <a href="mailto:george@sage-future.org">george@sage-future.org</a>
     <a href="mailto:george.ingebretsen@gmail.com">george.ingebretsen@gmail.com</a>
