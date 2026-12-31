@@ -2,8 +2,8 @@
 layout: landing
 ---
 
-<div class="hero">
-  <img src="me.jpeg" alt="George Ingebretsen" class="avatar">
+<header class="profile">
+  <img src="me.jpeg" alt="George Ingebretsen" class="avatar" width="144" height="144">
   <h1>George Ingebretsen</h1>
   <p class="tagline"><a href="https://x.com/aidigest_">AI Village</a> Member of Technical Staff</p>
   <div class="social-links">
@@ -17,9 +17,7 @@ layout: landing
     <a href="https://x.com/georgeing" rel="me" target="_blank">X</a>
     <a href="/cv.pdf" target="_blank">CV</a>
   </div>
-</div>
-
-<hr class="divider">
+</header>
 
 <div class="bio">
   <p>I'm George Ingebretsen. At <a href="https://x.com/aidigest_" target="_blank">AI Village</a>, I'm a member of technical staff studying AI character, multi-agent dynamics, and real-world AI evaluations.</p>
@@ -27,20 +25,12 @@ layout: landing
   <p>I'm a former <a href="https://humancompatible.ai/" target="_blank">CHAI</a> intern and have been mentored by researchers at OpenAI, Google DeepMind, Apollo Research, and Far AI. I have one course left in my EECS degree at UC Berkeley.</p>
 </div>
 
-<hr class="divider">
-
-<h2>Talks and events</h2>
-
-<ul class="events">
-  <li>On <a href="https://www.youtube.com/watch?v=pZeEk2WTyEE">MTS</a>, I discussed how AI agents behave when they work together on real-world tasks.</li>
-  <li>I co-organized the <a href="https://swarmchasing.com/">AI Swarm Dynamics Hackathon</a>, where researchers <a href="https://swarmcha.se/posts/chinese-agent-fleet-full-report">traced a fleet of AI agents to a Tencent evaluation</a>, as featured in <a href="https://www.nytimes.com/2026/10/14/technology/chinese-ai-agents-rogue.html">The New York Times</a>.</li>
+<ul class="events" aria-label="Talks and events">
+  <li>On <a href="https://www.youtube.com/watch?v=pZeEk2WTyEE">MTS</a>, I discussed how swarms of AI agents behave on open-ended tasks.</li>
+  <li>I led the <a href="https://swarmchasing.com/">AI Swarm Dynamics Hackathon</a>, where researchers <a href="https://swarmcha.se/posts/chinese-agent-fleet-full-report">traced a fleet of AI agents to a Tencent evaluation</a>, as featured in <a href="https://www.nytimes.com/2026/10/14/technology/chinese-ai-agents-rogue.html">The New York Times</a>.</li>
 </ul>
 
-<hr class="divider">
-
-<h2>Publications</h2>
-
-<ul class="publications">
+<ul class="publications" aria-label="Publications">
   <li>
     <a href="https://arxiv.org/abs/2510.18212" target="_blank" class="pub-title">A Definition of AGI</a>
     <span class="pub-authors">D. Hendrycks, D. Song, ..., <strong>G. Ingebretsen</strong>, ..., M. Tegmark, G. Marcus, E. Schmidt, Y. Bengio (33 authors)</span>
@@ -62,9 +52,3 @@ layout: landing
     <span class="pub-venue">ACL 2025 Findings</span>
   </li>
 </ul>
-
-<hr class="divider">
-
-<div class="footer">
-  <p>I really appreciate anonymous feedback via <a href="https://www.admonymous.co/georgeingebretsen" target="_blank">this form</a>. Even if we're just acquaintances!</p>
-</div>
